@@ -1,0 +1,166 @@
+* {
+    box-sizing: border-box;
+    outline: none;
+    transition-property: background-color, color, border-color;
+    transition-duration: .5s;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus,input {
+    -webkit-text-fill-color: var(--defaultColor) !important;
+    box-shadow: 0 0 0px 1000px rgba(0, 0, 0, 0) inset;
+    -webkit-box-shadow: 0 0 0px 1000px rgba(0, 0, 0, 0) inset;
+    border-width: 1px;
+    border-style: solid;
+    border-color: #767676;
+    border-radius: 2px;
+}
+
+body { /*   Variables   *
+    --defaultGradient: linear-gradient(135deg, #ffa500, #ff3c00);
+    --defaultBGColor: #2c2c2c;
+    --defaultColor: #FFFFFF;
+    --defaultElementBGColor: #424242;
+    --defaultSubElementBGColor: #6d6d6d;
+    --done: linear-gradient(135deg, #00a300, #007500);
+    --caution: linear-gradient(135deg, #ffd700, #d4ae00);
+    --danger: linear-gradient(135deg, #ca2323, #992323);
+    /*
+    O gradient dos botoes de ação é feito com a cor padrão -43
+    Ex.: rgb(0, 163, 0) como a cor usada do RGB é o G(green) fazemos 163 - 43
+         que fica rgb(1, 117, 1)
+    */
+    --defaultBtnColor: #FFFFFF;
+}
+
+body {
+    background-color: var(--defaultBGColor);
+    width: 100%;
+    height: 700px;
+    display: inline-flex;
+    font-family: system-ui;
+    flex-wrap: wrap;
+}
+
+.invertColorContainer {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    width: 30px;
+    height: 30px;
+    background-image: linear-gradient(90deg,#2c2c2c 50%, #bdbdbd 50%);
+    border-radius: 30px;
+    border: 5px solid #bdbdbd;
+    box-shadow: 0 0 5px black;
+}
+
+.invertColorContainer input {
+    display: none;
+}
+
+aside {
+    width: 20%;
+    height: 100%;
+    padding: 30px 0;
+    background-color: var(--defaultElementBGColor);
+    border-radius: 0 2rem 2rem 0;
+    box-shadow: 0 0 5px black;
+}
+
+nav, nav ul {
+    width: 100%;
+    height: 100%;
+}
+
+nav li {
+    width: 100%;
+    height: 8%;
+}
+
+nav li.current{
+    background-color: var(--defaultBGColor);
+}
+
+nav li a, nav li.current{
+    display: block;
+    width: 100%;
+    padding: 10px;
+    font-size: 1.2rem;
+    line-height: normal;
+    text-decoration: none;
+    color: var(--defaultColor);
+    font-weight: 600;
+    transition: .5s;
+}
+
+nav li a {
+    height: 100%;
+}
+
+nav li a:hover {
+    background-color: #3a3a3a;
+    padding-left: 30px;
+    letter-spacing: 5px;
+    filter: brightness(150%);
+}
+
+main {
+    width: 80%;
+    height: 100%;
+    /*background-color: var(--defaultBGColor);*/
+    padding: 20px 50px;
+    overflow-y: scroll;
+}
+
+form {
+    background-color: var(--defaultElementBGColor);
+    box-shadow: 0 0 5px black;
+}
+
+button {
+    border: none;
+    background-color: transparent;
+    height: 40px;
+    cursor: pointer;
+}
+
+input {
+    outline: none;
+    height: 40px;
+    font-size: 1.2rem;
+    background-color: transparent;
+    color: var(--defaultColor);
+    border: none;
+    border-bottom: 2px solid var(--defaultColor);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-image: var(--defaultGradient);
+    border-radius: 1rem;
+}
+
+footer {
+    background-color: #191919; /*#303030;*/
+    text-align: center;
+    width: 100%;
+    height: 40px;
+    margin-top: 5px;
+    padding: 10px;
+    color: white;
+    font-size: 0.7rem;
+}

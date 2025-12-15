@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br" 
+    style="
+        --bgcolor: gold;
+        --defaultGradient: linear-gradient(135deg, #ffa500, #ff3c00);
+        --defaultBGColor: #2c2c2c;
+        --defaultColor: #FFFFFF;
+        --defaultElementBGColor: #424242;
+        --defaultSubElementBGColor: #6d6d6d;
+        --done: linear-gradient(135deg, #00a300, #007500);
+        --caution: linear-gradient(135deg, #ffd700, #d4ae00);
+        --danger: linear-gradient(135deg, #ca2323, #992323);
+    ">
+    <head>
+        <meta charset="UTF-8">
+        <title>Datas</title>
+        <link rel="stylesheet" href="../reset.css">
+        <link rel="stylesheet" href="../style.css">
+    </head>
+    <body onload="auto(),novoAlerta()">
+        <label class="invertColorContainer">
+            <input id="invertColor" type="checkbox" value="black" onchange="invertColor()">
+        </label>
+        <main>
+            <div class="alertas" id="alertas">
+                <!--<form method="POST" id="alerta1">
+                    <fieldset>
+                        <div id="status" class="status" onmouseover="setColor()" style="background-color: gold;"><div>Não salvo</div></div>
+                        <input placeholder="Nome" name="nome">
+                        <button type="button">OBS</button>
+                        <input type="date" name="embarque">
+                        <input type="date" name ="desembarque">
+                        <div>
+                            <button id="done" type="submit">V</button>
+                            <button id="cancel" type="button" onclick="excluirAlerta()">X</button>
+                        </div>
+                    </fieldset>
+                </form>-->
+                <form  id="alerta1" method="POST">
+                    <fieldset>
+                        <div class="statusInfo">
+                            <div id="status" class="status" style="background-color: gold;">
+                                <div>Não salvo</div>
+                            </div>
+                        </div>
+                        <input type="text" placeholder="Nome" name="nome">
+                        <label class="descContainer">
+                            
+                            <input id="alerta1ck" class="descToggle" type="checkbox" onchange="openDesc(this.id)">
+                            <div class="desc">
+                                <div><textarea name="descricao" maxlength="180" placeholder="brief description of 180 characters"></textarea></div>
+                            </div>
+                            <div class="descBtn">
+                                <p>Description</p>
+                            </div>
+                        </label>
+                        <input type="date" name="embarque">
+                        <input type="date" name ="desembarque" min="'+date+'">
+                        <div class="actions">
+                            <button id="alerta1submit"  class="done" type="button" onclick="send(this.id)">V</button>
+                            <div class="caution">
+                                <div class="cautionBtns">
+                                    <button class="reset" type="reset">O</button>
+                                    <div class="deleteContainer">
+                                        <div class="sure"><nobr>sure</nobr></div>
+                                        <button class="delete" type="button" onclick="excluirAlerta()">X</button>
+                                    </div>
+                                </div>
+                                <div class="pivot"></div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </form>
+                <form id="alerta2" method="POST">
+                    <fieldset><div data-status="insert" id="statusInfo" class="statusInfo"><div class="statusColor" style="background-color: gold;"></div><div class="status">Não salvo</div></div><input type="text" placeholder="Nome" required name="nome"><label class="descContainer"><input id="alerta'+formNum+'ck" class="descToggle" type="checkbox" onchange="openDesc(this.id)"><div class="desc"><div><textarea name="descricao" maxlength="180" placeholder="brief description of 180 characters"></textarea></div></div><div class="descBtn"><p>Description</p></div></label><input type="date" name="embarque" required><input type="date" name ="desembarque" min="'+date+'" required><div class="actions"><button id="alerta'+formNum+'submit" class="done" type="button" onclick="send(this.id)">V</button><div class="caution"><div class="cautionBtns"><button class="reset" type="reset">O</button><div class="deleteContainer"><div class="sure"><nobr>sure</nobr></div><button class="delete" type="button" onclick="excluirAlerta()">X</button></div></div><div class="pivot"></div></div></div></fieldset>                </form>
+
+            </div>
+            <div class="createTask">
+                <div class="newTask"><nobr>new task</nobr></div>
+                <button type="button" id="newTaskbtn" onclick="novoAlerta()"></button>
+            </div>
+        </main>
+
+        <div id="response"></div>
+        <script src="jquery-3.6.0.js"></script>
+        <script>
+            
+        </script>
+
+        <script src="script.js"></script>
+    </body>
+</html>

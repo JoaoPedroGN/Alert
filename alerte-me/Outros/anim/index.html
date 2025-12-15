@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="../../reset.css">
+
+<style>
+.cont {
+	abackground-color: rgb(0,0,255);
+    width: 90px;
+    height: 40px;
+    display: block;
+    position: relative;
+    left: 180px;
+}
+
+.cont input {
+	position: absolute;
+    left: -20px;
+    z-index: 99;
+}
+
+.cont input:checked ~ .desc {
+	width: 400px;
+    height: 250px;
+    left: -165%;
+    z-index: 1;
+    padding-top: 50px;
+}
+
+.cont input:not(input:checked) ~ .desc{
+    box-shadow: 0 0 5px red;
+}
+
+/*#cont .desc {
+  width: 300px;
+  height: 100px;
+  top: 200px;
+  left: -100%;
+  background: red;
+  position: relative;
+  transition: 2s
+}*/
+.cont .desc {
+	background-color: rgb(255,0,0);
+	width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: -1;
+}
+
+.desc textarea {
+	background-color: rgb(0,255,0);
+    border: none;
+    width: 100%;
+    height: 100%;
+    resize: none;
+    padding: 0;
+    margin: 0;
+}
+
+.btn {
+    display: inline-flex;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    background-color: rgba(128, 0, 128, 0.5);
+
+    pointer-events: none;
+    user-select: none;
+    cursor: pointer;
+    box-shadow: 0 0 5px black;
+    justify-content: center;
+    z-index: 0;
+    transition: .5s;
+}
+.cont input:checked ~ .btn {
+    width: 400px;
+    left: -165%;
+    z-index: 2;
+}
+.btn p {
+    align-self: center;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.anim {
+    animation: desc 1s infinite;
+    animation-direction: alternate;
+}
+
+.btnanim {
+    animation: btn 1s infinite alternate;
+}
+@keyframes btn {
+    0%  { width: 100%; left: 0; z-index: 0;}
+    50%{ width: 400px; left: -165%;z-index: 2;}    
+    100%{ width: 400px; left: -165%;z-index: 2;}
+}
+
+@keyframes desc {
+  0%   {z-index: -1; left: 0; width: 100%; height: 100%;}
+  50% {z-index: 1; left: -165%; width: 400px; height: 100%;}
+  100%   {z-index: 1; left: -165%; width: 400px; height: 250px;}
+}
+</style>
+</head>
+<body>
+
+<label class="cont">
+    <input id="teste" type="checkbox" onchange="//openDesc(this.id)">
+    <div class="desc anim">
+        <textarea></textarea>
+    </div>
+    <div class="btn btnanim">
+        <p>Description</p>
+    </div>
+</label>
+
+<script>
+	function openDesc(id) {
+    var element = document.getElementById(id);
+    element.setAttribute('id', 'descToggle');
+    element.nextElementSibling.classList.add("anim");
+    element.nextElementSibling.style.animationDirection = "normal";
+    element.nextElementSibling.style.animationPlayState = "running";
+
+    setTimeout(function(){    
+        element.nextElementSibling.setAttribute("onmouseleave", "closeDesc()");
+
+        element.nextElementSibling.classList.remove("anim");
+    }, 1000);
+}
+
+function closeDesc(){
+    var element = document.getElementById('descToggle')
+    element.checked = false;
+    element.nextElementSibling.removeAttribute("onmouseleave");
+    element.nextElementSibling.style.animationDirection = "reverse";
+    element.nextElementSibling.classList.add("anim");
+
+        element.nextElementSibling.style.animationPlayState = "running";
+        setTimeout(() => {
+            element.nextElementSibling.classList.remove("anim");
+ 
+        }, 1000);
+
+    //document.getElementById('descToggle').setAttribute('id', 'teste');
+
+}
+</script>
+
+</body>
+</html>

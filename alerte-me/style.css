@@ -1,0 +1,580 @@
+/*.search {
+    display: inline-flex;
+    position: fixed;
+    top: 10px;
+    right: 60px;
+    width: 30px;    
+    height: 30px;
+    border-radius: 1rem;
+    z-index: 10;
+}
+
+.search .text {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30px;
+    border-radius: inherit;
+    background-color: var(--defaultElementBGColor);
+    overflow: hidden;
+    transition: .2s;
+}
+
+.search:hover .text{
+    width: 230px;
+    padding-left: 10px;
+    box-shadow: 0 0 5px black;
+}
+
+.search input {
+    width: 190px;
+    height: 30px;
+    border: none;
+}
+
+.search button {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    border-radius: inherit;
+    color: #FFFFFF;
+    background-image: var(--defaultGradient);
+    transition: .2s;
+    transition-delay: .3s;
+}*/
+
+main::-webkit-scrollbar-thumb {
+    display: none;
+}
+
+.alertas {
+    width: 100%;
+}
+
+form {
+    position: relative;
+    margin-bottom: 10px;
+    padding: 5px 15px;
+    border-radius: 2rem;
+}
+
+.createTask{
+    position: fixed;
+    bottom: 50px;
+    right: 50px;
+    border-radius: 50px;
+}
+
+.createTask .newTask {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--defaultElementBGColor);
+    box-shadow: 0 0 5px black;
+    border-radius: 50px;
+    padding: 25% 20px;
+    color: var(--defaultColor);
+    font-size: 1.6rem;
+    text-align: left;
+    overflow: hidden;
+    cursor: default;
+    user-select: none;
+    transition: width .5s;
+    pointer-events: none;
+}
+
+.createTask:hover .newTask {
+    width: 320%;
+}
+
+#newTaskbtn {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    background-image: var(--defaultGradient);
+    border-radius: 20rem;
+    box-shadow: 0 0 5px black;
+    transition: transform .5s;
+}
+
+.createTask:hover #newTaskbtn {
+    transform: rotate(360deg);
+}
+
+#newTaskbtn::before {
+    position: absolute;
+    content: "";
+    /*width: 50%;
+    height: 6px;
+    top: 45%;
+    left: 25%;
+    border-radius: 0;
+    background-color: #ffffff;*/
+    width: 50%;
+    height: 0;
+    top: 45%;
+    left: 25%;
+    border-radius: 0;
+    border: 3px solid white;
+    box-sizing: border-box;
+    transition: .4s;
+}
+
+#newTaskbtn::after {
+    position: absolute;
+    content: "";
+    width: 50%;
+    height: 0;
+    top: 45%;
+    left: 25%;
+    border-radius: 0;
+    border-top: 3px solid white;
+    border-right: 3px solid white;
+    border-bottom: 3px solid white;
+    border-left: 3px solid white;
+    box-sizing: border-box;
+    background: white;
+    
+    transform: rotate(90deg);
+    transition: .4s;
+}
+
+.createTask:hover #newTaskbtn::before {
+    width: 40%;
+    height: 40%;
+    top: 14%;
+    left: 30%;
+    border-radius: 50px;
+    border: 6px solid white;
+    border-bottom-color: transparent;
+    box-sizing: border-box;
+    transform: rotate(45deg);
+}
+
+.createTask:hover #newTaskbtn::after {
+    width: 10%;
+    height: 10%;
+    top: 60%;
+    left: 33%;
+    border-radius: 0;
+    background-color: transparent;
+    border-top: none;
+    border-right: 6px dotted white;
+    border-bottom: none;
+    border-left: 11px solid white;
+    box-sizing: content-box;
+}
+
+/*.createTask:hover #newTaskbtn::before{
+    width: 50%;
+    height: 50%;
+    top: 25%;
+    left: 25%;
+    border-radius: 50px;
+}
+
+.createTask:hover #newTaskbtn::after{
+    width: 40%;
+    height: 40%;
+    top: 30%;
+    left: 30%;
+    border-radius: 24px;
+    background-color: var(--defaultBGColor);
+}*/
+
+/*.createTask:hover #newTaskbtn::before{
+    width: 50%;
+    height: 50%;
+    top: 25%;
+    left: 25%;
+    border-radius: 50px;
+}
+
+.createTask:hover #newTaskbtn::after{
+    width: 40%;
+    height: 40%;
+    top: 30%;
+    left: 30%;
+    border-radius: 24px;
+    background-color: var(--defaultBGColor);
+}*/
+
+fieldset {
+    display: inline-flex;
+    justify-content: space-between;    
+    width: 100%;
+}
+
+.statusInfo {
+    position: relative;
+    width: 25px;
+    height: 25px;
+    margin: auto 0;
+    box-sizing: revert;
+}
+
+.statusColor {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    top: 25%;
+    left: 25%;
+    background-color: gold;
+    border-radius: 5rem;
+    margin: auto 0;
+    transition: .5s;
+}
+
+.statusInfo:hover .statusColor{
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.status {
+    display: none;
+    position: relative;
+    top: -6px;
+    left: 40px;
+    background-color: var(--defaultElementBGColor);
+    color: var(--defaultColor);
+    min-width: 100px;
+    max-width: 260px;
+    min-height: 36px;
+    padding: 10px;
+    padding-left: 15px;
+    font-weight: 500;
+    border-radius: 0.3rem;
+    box-shadow: 0 0 6px black;
+}
+
+.status::before {
+    position: absolute;
+    content: "";
+    width: 20px;
+    height: 20px;
+    background-color: var(--bgcolor);
+    transform: rotate(45deg);
+    top: 7px;
+    left: -10px;
+    border-radius: 0 10px;
+}
+
+.statusInfo:hover .status{
+    display: block;
+}
+
+.status strong {
+    font-weight: 700;
+    color: salmon;
+}
+
+#required, .required {
+    display: block;
+    position: absolute;
+    background: var(--defaultElementBGColor);
+    width: 115px;
+    height: 80px;
+    padding: 10px;
+    padding-right: 20px;
+    text-align: center;
+    color: var(--defaultColor);
+    top: -28px;
+    left: -114px;
+    border-radius: 1rem;
+    font-weight: 600;
+    opacity: 0;
+    box-shadow: 0 0 5px black;
+    transition: .2s;
+}
+
+#required::before, .required::before {
+    font-weight: 300;
+    position: absolute;
+    content: "";
+    width: 30px;
+    height: 30px;
+    background-color: red;
+    top: 25px;
+    right: -15px;
+    left: unset;
+    transform: rotate(45deg);
+    border-radius: 0 8px 0 1rem;
+}
+
+#required strong {
+    margin-bottom: 5px;
+    color: salmon;
+}
+
+.descContainer {
+    position: relative;
+    width: 90px;
+}
+
+.descBtn {
+    display: inline-flex;
+    position: relative;
+    width: 90px;
+    height: 100%;
+    left: 0;
+    background-image: var(--defaultGradient);
+    border-radius: 2rem;
+    pointer-events: none;
+    user-select: none;
+    cursor: pointer;
+    box-shadow: 0 0 5px black;
+    justify-content: center;
+    z-index: 0;
+    transition: .5s;
+}
+
+.descContainer input:checked ~ .descBtn {
+    width: 400px;
+    left: -165%;
+    z-index: 2;
+}
+
+.descContainer input:checked ~.descBtn p {
+    font-size: 1.2rem;
+}
+
+.descBtn p {
+    align-self: center;
+    color: var(--defaultBtnColor);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: .5s;
+}
+
+.descContainer input{
+    display: none;
+}
+
+.desc {
+    position: absolute;
+
+    padding: 10px;
+    border-radius: 2rem;
+    opacity: 0;
+
+    width: 100%;
+    height: 100%;
+    left: 0;
+    padding-top: 0;
+    z-index: -1;
+
+    box-shadow: 0 0 5px black;
+    background-color: var(--defaultElementBGColor);
+    transition-property: border-radius, opacity;
+    transition-duration: .5s, 0.5s;
+    transition-delay: 0s, 0s;
+    overflow: hidden;
+}
+
+.descContainer input:checked + .desc{
+    border-radius: 1.2rem;
+    opacity: 1;
+
+    width: 400px;
+    height: 250px;
+    left: -165%;
+    padding-top: 50px;
+    z-index: 1;
+
+    box-shadow: 0 0 5px black;
+}
+
+.descAnim {
+    animation: desc .5s 1 paused;
+    animation-direction: normal;
+}
+
+.descBtnAnim {
+    animation: descBtn .5s 1 paused;
+    animation-direction: normal;
+}
+
+@keyframes desc {
+    0%  { opacity: 0; width: 100%;    height: 100%;     left: 0;        padding-top: 0;     z-index: -1;    }
+    50% { opacity: 1; width: 400px;   height: 100%;     left: -165%;    padding-top: 0;     z-index: 1;     }
+    100%{ opacity: 1; width: 400px;   height: 250px;    left: -165%;    padding-top: 50px;  z-index: 1;     }
+}
+
+@keyframes descBtn {
+    0%  { width: 100%; left: 0;}
+    50%{ width: 400px; left: -165%;}    
+    100%{ width: 400px; left: -165%;}
+}
+
+.desc div {
+    width: 100%;
+    height: 100%;
+    padding: 10px 0;
+    border: 2px solid var(--defaultColor);
+    border-radius: 1rem;
+}
+
+.desc textarea {
+    width: 100%;
+    height: 0;
+    resize: none;
+    background-color: transparent;
+    color: var(--defaultColor);
+    border: none;
+    padding: 0 1rem;
+    font-size: 1.2rem;
+    font-family: system-ui;
+    font-weight: 500;
+    transition-property: overflow,height, padding;
+    transition-duration: 0s, .25s, .25s;
+    transition-delay: 1s, .25s, .25s;
+    overflow: hidden;
+}
+
+.descContainer input:checked + .desc textarea {
+    overflow: auto;
+    height: 100%;
+    padding: 1rem 1rem;
+}
+
+.actions {
+    display: inline-flex;
+}
+
+.done, .reset, .delete {
+    width: 40px;
+    font-weight: 800;
+    font-size: 1rem;
+    border-radius: 20px;
+    border: none;
+    background: var(--defaultElementBGColor);
+    color: var(--defaultBtnColor);
+    transition: .2s;
+    box-shadow: 0 0 5px black;
+}
+
+.done:hover, .reset:hover, .delete:hover {
+    filter: contrast(150%);
+}
+
+.done {background-image: var(--done);}
+
+.reset {background-image: var(--caution);}
+
+.delete {background-image: var(--danger);}
+
+.reset, .delete {
+    width: 35px;
+    height: 35px;
+}
+
+.done:disabled {
+    filter: brightness(50%);
+}
+
+.caution {
+    display: inline-flex;
+    position: relative;
+    margin-left: 10px;
+    border-radius: 40px;
+}
+
+.cautionBtns {
+    position: absolute;
+    display: inline-flex;
+    width: 40px;
+    background-color: var(--defaultElementBGColor);
+    box-shadow: 0 0 5px black;
+    border-radius: 40px;
+    right: 0;
+    transition: .5s;
+    overflow: hidden;
+}
+
+.caution:hover .cautionBtns {
+    width: 150px;
+}
+
+.reset {
+    position: relative;
+    margin: 2.5px 10px 2.5px 15px;
+    transition: .5s;
+}
+
+.caution:hover .reset {
+    transform: rotate(-360deg);
+}
+
+
+.deleteContainer {
+    position: relative;
+    margin: 2.5px 0;
+
+}
+
+.sure {
+    position: absolute;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #D00000;
+    color: #FFFFFF;
+    font-size: 1.3rem;
+    font-weight: 600;
+    padding: 20% 10px;
+    border-radius: 35px;
+    text-align: left;
+    overflow: hidden;
+    transition: .2s;
+    pointer-events: none;
+}
+
+.deleteContainer:hover .sure {
+    width: 90px;
+}
+
+.delete {
+    position: relative;
+    right: 0;
+    transition: .5s;
+}
+
+.caution:hover .delete {
+    transform: rotate(-360deg);
+}
+
+.pivot {
+    position: relative;
+    background-image: var(--defaultGradient);
+    width: 40px;
+    height: 40px;
+    right: 0;
+    border-radius: 40px;
+    box-shadow: 0 0 5px black;
+}
+
+.pivot::before {
+    position: absolute;
+    content: "";
+    width: 50%;
+    height: 0;
+    top: 43.75%;
+    left: 25%;
+    border: 0 solid transparent;
+    border-bottom: 5px dotted white;
+    transition: .2s;
+}
+
+.caution:hover .pivot::before {
+    width: 0;
+    top: 12.5%;
+    left: -12.5%;
+    border: 15px solid transparent;
+    border-bottom: 15px solid white;
+    transform: rotate(-90deg);
+}
+
